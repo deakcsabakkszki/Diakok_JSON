@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -11,6 +12,7 @@ using System.Windows.Shapes;
 
 namespace Diakok_JSON
 {
+
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
@@ -19,6 +21,12 @@ namespace Diakok_JSON
         public MainWindow()
         {
             InitializeComponent();
+            Load();
+        }
+        private void Load()
+        {
+            string diakokstring = File.ReadAllText("diakok.json");
+
         }
     }
 }
