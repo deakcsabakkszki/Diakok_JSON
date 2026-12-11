@@ -68,5 +68,36 @@ namespace Diakok_JSON
                 kiiras();
             }
         }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+
+                d.név.keresztnév= kereszt.Text;
+                d.név.vezetéknév= vezetek.Text;
+                d.telefonszám= telefon.Text;
+                d.emailcím= email.Text ;
+                d.zsebpénz= int.Parse(zsebpenz.Text) ;
+                d.telefonTípus= telefontipus.Text;
+                kiiras();
+            }
+        }
+
+        private void kivalasztas(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+
+                kereszt.Text = d.név.keresztnév;
+                vezetek.Text = d.név.vezetéknév;
+                telefon.Text = d.telefonszám;
+                email.Text = d.emailcím;
+                zsebpenz.Text = "" + d.zsebpénz;
+                telefontipus.Text = d.telefonTípus;
+            }
+        }
     }
 }
