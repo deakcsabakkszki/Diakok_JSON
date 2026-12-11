@@ -44,14 +44,29 @@ namespace Diakok_JSON
                 int.Parse(zsebpenz.Text), 
                 telefontipus.Text);
             diakok.Add(uj);
+            kiiras();
+        }
+
+        private void kiiras()
+        {
             dataGrid.Items.Refresh();
             var options = new JsonSerializerOptions
             {
                 WriteIndented = true,
                 Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
             };
-            string fajba=JsonSerializer.Serialize(diakok,options);
+            string fajba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText("diakok.json", fajba);
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Diak)
+            {
+                var d=dataGrid.SelectedItem as Diak;
+                diakok.Remove(d);
+                kiiras();
+            }
         }
     }
 }
