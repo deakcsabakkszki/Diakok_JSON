@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,9 +30,28 @@ namespace Diakok_JSON
         {
                string diakokstring = File.ReadAllText("diakok.json");
        
-                var a = JsonSerializer.Deserialize<List<Diak>>(diakokstring);
-                dataGrid.ItemsSource = a;
+                diakok = JsonSerializer.Deserialize<List<Diak>>(diakokstring);
+                dataGrid.ItemsSource = diakok;
             
+        }
+
+        private void hozzadas(object sender, RoutedEventArgs e)
+        {
+            Diak uj = new Diak(
+                new Nev(kereszt.Text, vezetek.Text)
+                , telefon.Text,
+                email.Text, 
+                int.Parse(zsebpenz.Text), 
+                telefontipus.Text);
+            diakok.Add(uj);
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajba=JsonSerializer.Serialize(diakok,options);
+            File.WriteAllText("diakok.json", fajba);
         }
     }
 }
